@@ -7,16 +7,18 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum Habilidade {
 
-    BOLA_DE_FOGO("Bola de Fogo") {
+    FAGULHA("Fagulha") {
 
         @Override
         public void usar(Criatura c1, Criatura c2) {
 
-            final var dano = c1.getAtk() * 2;
-            c2.receberDano(dano);
-            c2.aplicarStatus(EfeitoStatus.QUEIMADO);
+            final var dano = c1.getAtaque() * 2;
 
-            System.out.println(c1.getNome() + " usou Bola de Fogo!");
+            c2.receberDano(dano);
+            c2.aplicarEfeito(EfeitoStatus.QUEIMADO);
+
+            IO.println(c1.getNome() + " usou Fagulha! Causou " + dano + " de dano e queimou " + c2.getNome() + "!");
+
         }
 
     },
@@ -25,18 +27,52 @@ public enum Habilidade {
 
         @Override
         public void usar(Criatura c1, Criatura c2) {
-            c2.aplicarStatus(EfeitoStatus.ENVENENADO);
-            System.out.println(c1.getNome() + " envenenou o alvo!");
+
+            c2.aplicarEfeito(EfeitoStatus.ENVENENADO);
+
+            IO.println(c1.getNome() + " envenenou " + c2.getNome() + "!");
         }
 
     },
 
-    CURA("Cura") {
+    TEMPESTADE_GELIDA("Tempestade Gélida") {
 
         @Override
         public void usar(Criatura c1, Criatura c2) {
-            c1.curar(30);
-            System.out.println(c1.getNome() + " se curou!");
+
+            final var dano = (int) (c1.getAtaque() * 1.5);
+
+            c2.receberDano(dano);
+            c2.aplicarEfeito(EfeitoStatus.CONGELADO);
+
+            IO.println(c1.getNome() + " usou Tempestade Gélida! Causou " + dano + " de dano e congelou " + c2.getNome() + "!");
+        }
+    },
+
+    VENDAVAL("Vendaval") {
+
+        @Override
+        public void usar(Criatura c1, Criatura c2) {
+
+            final var dano = c1.getAtaque();
+
+            c2.receberDano(dano);
+            c2.aplicarEfeito(EfeitoStatus.ATORDOADO);
+
+            IO.println(c1.getNome() + " usou Vendaval! Causou " + dano + " de dano e atordoou " + c2.getNome() + "!");
+        }
+
+    },
+
+    ESCUDO_DE_TITANIUM("Escudo de Titanium") {
+
+        @Override
+        public void usar(Criatura c1, Criatura c2) {
+
+            c1.aplicarEfeito(EfeitoStatus.PROTEGIDO);
+
+            IO.println(c1.getNome() + " usou Escudo de Titanium e ficou protegido!");
+
         }
 
     };

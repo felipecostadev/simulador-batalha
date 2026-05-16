@@ -7,15 +7,41 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum Item {
 
-    POCAO("Poção") {
+    ELIXIR("Elixir de Cura") {
 
         @Override
         public void usar(Criatura criatura) {
-            criatura.curar(50);
-            System.out.println(criatura.getNome() + " usou Poção!");
+
+            final var cura = criatura.getMaxVida() / 2;
+
+            criatura.curar(cura);
+            
+            IO.println(criatura.getNome() + " usou o elixir de cura!");
         }
 
-    };
+    },
+
+    ANTIDOTO("Antídoto") {
+
+        @Override
+        public void usar(Criatura criatura) {
+
+            final var efeitoStatus = criatura.getEfeitoStatus();
+
+            if (efeitoStatus == null) {
+                IO.println(criatura.getNome() + " usou Antídoto, mas não havia status para remover.");
+                return;
+            }
+
+            criatura.aplicarEfeito(null);
+
+            IO.println(criatura.getNome() + " usou Antídoto e removeu o status: " + efeitoStatus.getNome() + "!");
+
+        }
+
+    },
+
+    ;
 
     private final String nome;
 

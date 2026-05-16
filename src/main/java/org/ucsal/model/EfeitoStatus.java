@@ -11,9 +11,12 @@ public enum EfeitoStatus {
 
         @Override
         public void aplicar(Criatura criatura) {
-            final var dano = (int) (criatura.getHpMax() * 0.05);
+
+            final var dano = (int) (criatura.getMaxVida() * 0.05);
+
             criatura.receberDano(dano);
-            System.out.println(criatura.getNome() + " sofreu " + dano + " de dano por queimadura!");
+
+            IO.println(criatura.getNome() + " sofreu " + dano + " de dano por queimadura!");
         }
 
     },
@@ -22,20 +25,52 @@ public enum EfeitoStatus {
 
         @Override
         public void aplicar(Criatura criatura) {
-            final var dano = (int) (criatura.getHpMax() * 0.07);
+
+            final var dano = (int) (criatura.getMaxVida() * 0.07);
+
             criatura.receberDano(dano);
-            System.out.println(criatura.getNome() + " sofreu " + dano + " de dano por veneno!");
+
+            IO.println(criatura.getNome() + " sofreu " + dano + " de dano por veneno!");
+
         }
 
     },
 
-    CURA("Regeneração") {
+    CONGELADO("Congelado") {
 
         @Override
         public void aplicar(Criatura criatura) {
-            final var cura = (int) (criatura.getHpMax() * 0.05);
-            criatura.curar(cura);
-            System.out.println(criatura.getNome() + " recuperou " + cura + " de vida!");
+
+            criatura.aplicarEfeito(null);
+
+            IO.println(criatura.getNome() + " está congelado e não pode agir!");
+
+        }
+
+    },
+
+    ATORDOADO("Atordoado") {
+
+        @Override
+        public void aplicar(Criatura criatura) {
+
+            criatura.aplicarEfeito(null);
+
+            IO.println(criatura.getNome() + " está atordoado!");
+
+        }
+
+    },
+
+    PROTEGIDO("Protegido") {
+
+        @Override
+        public void aplicar(Criatura criatura) {
+
+            criatura.aplicarEfeito(null);
+
+            IO.println(criatura.getNome() + " está protegido! Dano reduzido em 50%!");
+
         }
 
     };

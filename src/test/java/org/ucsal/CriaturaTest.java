@@ -15,7 +15,7 @@ public class CriaturaTest {
 
         criatura.receberDano(30);
 
-        assertEquals(70, criatura.getHp());
+        assertEquals(70, criatura.getVida());
     }
 
     @Test
@@ -24,7 +24,7 @@ public class CriaturaTest {
 
         criatura.receberDano(200);
 
-        assertEquals(0, criatura.getHp());
+        assertEquals(0, criatura.getVida());
     }
 
     @Test
@@ -34,7 +34,7 @@ public class CriaturaTest {
         criatura.receberDano(50);
         criatura.curar(30);
 
-        assertEquals(80, criatura.getHp());
+        assertEquals(80, criatura.getVida());
     }
 
     @Test
@@ -43,7 +43,7 @@ public class CriaturaTest {
 
         criatura.curar(50);
 
-        assertEquals(100, criatura.getHp());
+        assertEquals(100, criatura.getVida());
     }
 
     @Test
@@ -63,29 +63,29 @@ public class CriaturaTest {
     }
 
     @Test
-    void deveAplicarStatusCorretamente() {
+    void deveAplicarEfeitoCorretamente() {
         final var criatura = new Criatura("Teste", 100, 10, 10, 10, TipoElemental.LUZ);
 
-        criatura.aplicarStatus(EfeitoStatus.ENVENENADO);
+        criatura.aplicarEfeito(EfeitoStatus.ENVENENADO);
 
-        assertEquals(EfeitoStatus.ENVENENADO, criatura.getStatusAtual());
+        assertEquals(EfeitoStatus.ENVENENADO, criatura.getEfeitoStatus());
     }
 
     @Test
     void deveSubstituirStatusAnterior() {
         final var criatura = new Criatura("Teste", 100, 10, 10, 10, TipoElemental.TREVAS);
 
-        criatura.aplicarStatus(EfeitoStatus.QUEIMADO);
-        criatura.aplicarStatus(EfeitoStatus.ENVENENADO);
+        criatura.aplicarEfeito(EfeitoStatus.QUEIMADO);
+        criatura.aplicarEfeito(EfeitoStatus.ENVENENADO);
 
-        assertEquals(EfeitoStatus.ENVENENADO, criatura.getStatusAtual());
+        assertEquals(EfeitoStatus.ENVENENADO, criatura.getEfeitoStatus());
     }
 
     @Test
     void hpMaxDeveSerIgualAoHpInicial() {
         final var criatura = new Criatura("Teste", 150, 10, 10, 10, TipoElemental.AR);
 
-        assertEquals(150, criatura.getHpMax());
+        assertEquals(150, criatura.getMaxVida());
     }
     
 }

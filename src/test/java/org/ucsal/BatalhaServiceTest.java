@@ -68,7 +68,7 @@ public class BatalhaServiceTest {
 
         batalha.atacar(atacante, defensor);
 
-        assertEquals(80, defensor.getHp());
+        assertEquals(80, defensor.getVida());
 
         verify(calculadoraMock, times(1)).calcularDano(atacante, defensor);
     }
@@ -82,7 +82,7 @@ public class BatalhaServiceTest {
 
         batalha.atacar(atacante, defensor);
 
-        assertEquals(100, defensor.getHp());
+        assertEquals(100, defensor.getVida());
     }
 
     @Test
@@ -95,8 +95,8 @@ public class BatalhaServiceTest {
 
         batalha.realizarTurno(rapido, lento);
 
-        assertEquals(75, lento.getHp());
-        assertEquals(95, rapido.getHp());
+        assertEquals(75, lento.getVida());
+        assertEquals(95, rapido.getVida());
     }
 
     @Test
@@ -121,7 +121,7 @@ public class BatalhaServiceTest {
 
         batalha.realizarTurno(c1, c2);
 
-        assertEquals(100, c1.getHp());
+        assertEquals(100, c1.getVida());
 
         verify(calculadoraMock, times(1)).calcularDano(c1, c2);
         verify(calculadoraMock, never()).calcularDano(c2, c1);
@@ -143,7 +143,7 @@ public class BatalhaServiceTest {
         final var c1 = new Criatura("A", 100, 30, 5, 10, TipoElemental.FOGO);
         final var c2 = new Criatura("B", 100, 10, 5, 5, TipoElemental.TERRA);
 
-        c2.aplicarStatus(EfeitoStatus.QUEIMADO);
+        c2.aplicarEfeito(EfeitoStatus.QUEIMADO);
 
         when(calculadoraMock.calcularDano(any(), any())).thenReturn(10);
 

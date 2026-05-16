@@ -29,19 +29,19 @@ public class GerenciadorEfeitosTest {
     void deveInvocarAplicarStatusNaCriatura() {
         gerenciador.aplicarEfeito(criaturaFake, EfeitoStatus.QUEIMADO);
 
-        verify(criaturaFake, times(1)).aplicarStatus(EfeitoStatus.QUEIMADO);
+        verify(criaturaFake, times(1)).aplicarEfeito(EfeitoStatus.QUEIMADO);
     }
 
     @Test
     void deveInvocarAplicarStatusNullAoRemoverEfeito() {
         gerenciador.removerEfeito(criaturaFake);
 
-        verify(criaturaFake, times(1)).aplicarStatus(null);
+        verify(criaturaFake, times(1)).aplicarEfeito(null);
     }
 
     @Test
     void processarTurnoNaoFazNadaSemStatus() {
-        when(criaturaFake.getStatusAtual()).thenReturn(null);
+        when(criaturaFake.getEfeitoStatus()).thenReturn(null);
 
         gerenciador.processarTurno(criaturaFake);
 
@@ -50,9 +50,9 @@ public class GerenciadorEfeitosTest {
 
     @Test
     void processarTurnoAplicaEfeitoQuandoHaStatus() {
-        when(criaturaFake.getStatusAtual()).thenReturn(EfeitoStatus.QUEIMADO);
+        when(criaturaFake.getEfeitoStatus()).thenReturn(EfeitoStatus.QUEIMADO);
         when(criaturaFake.getNome()).thenReturn("Criatura Fake");
-        when(criaturaFake.getHpMax()).thenReturn(100);
+        when(criaturaFake.getMaxVida()).thenReturn(100);
 
         gerenciador.processarTurno(criaturaFake);
 
@@ -65,8 +65,8 @@ public class GerenciadorEfeitosTest {
 
         gerenciador.aplicarEfeito(criatura, EfeitoStatus.QUEIMADO);
 
-        assertNotNull(criatura.getStatusAtual());
-        assertEquals(EfeitoStatus.QUEIMADO, criatura.getStatusAtual());
+        assertNotNull(criatura.getEfeitoStatus());
+        assertEquals(EfeitoStatus.QUEIMADO, criatura.getEfeitoStatus());
     }
 
     @Test
@@ -76,7 +76,7 @@ public class GerenciadorEfeitosTest {
         gerenciador.aplicarEfeito(criatura, EfeitoStatus.QUEIMADO);
         gerenciador.processarTurno(criatura);
 
-        assertEquals(95, criatura.getHp());
+        assertEquals(95, criatura.getVida());
     }
 
     @Test
@@ -86,7 +86,7 @@ public class GerenciadorEfeitosTest {
         gerenciador.aplicarEfeito(criatura, EfeitoStatus.ENVENENADO);
         gerenciador.processarTurno(criatura);
 
-        assertEquals(93, criatura.getHp());
+        assertEquals(93, criatura.getVida());
     }
 
     @Test
@@ -97,7 +97,7 @@ public class GerenciadorEfeitosTest {
         gerenciador.aplicarEfeito(criatura, EfeitoStatus.CURA);
         gerenciador.processarTurno(criatura);
 
-        assertEquals(55, criatura.getHp());
+        assertEquals(55, criatura.getVida());
     }
 
     @Test
@@ -107,7 +107,7 @@ public class GerenciadorEfeitosTest {
         gerenciador.aplicarEfeito(criatura, EfeitoStatus.QUEIMADO);
         gerenciador.removerEfeito(criatura);
 
-        assertNull(criatura.getStatusAtual());
+        assertNull(criatura.getEfeitoStatus());
     }
     
 }

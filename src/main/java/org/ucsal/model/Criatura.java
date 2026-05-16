@@ -2,42 +2,54 @@ package org.ucsal.model;
 
 import lombok.Getter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Getter
 public final class Criatura {
 
-    private String nome;
-    private int hp;
-    private int hpMax;
-    private int atk;
-    private int def;
-    private int velocidade;
-    private TipoElemental tipo;
-    private EfeitoStatus statusAtual;
+    private final String nome;
 
-    public Criatura(String nome, int hp, int atk, int def, int velocidade, TipoElemental tipo) {
+    private final TipoElemental elemental;
+
+    private int vida;
+
+    private final int maxVida;
+    private final int ataque;
+    private final int defesa;
+    private final int velocidade;
+
+    private EfeitoStatus efeitoStatus;
+
+    private final List<Item> itens;
+    private final List<Habilidade> habilidades;
+
+    public Criatura(String nome, TipoElemental elemental, int vida, int ataque, int defesa, int velocidade, List<Item> itens, List<Habilidade> habilidades) {
         this.nome = nome;
-        this.hp = hp;
-        this.hpMax = hp;
-        this.atk = atk;
-        this.def = def;
+        this.elemental = elemental;
+        this.vida = vida;
+        this.maxVida = vida;
+        this.ataque = ataque;
+        this.defesa = defesa;
         this.velocidade = velocidade;
-        this.tipo = tipo;
+        this.itens = new ArrayList<>(itens);
+        this.habilidades = new ArrayList<>(habilidades);
     }
 
     public boolean isVivo() {
-        return this.hp > 0;
+        return this.vida > 0;
     }
 
     public void receberDano(int dano) {
-        this.hp = Math.max(0, this.hp - dano);
+        this.vida = Math.max(0, this.vida - dano);
     }
 
-    public void curar(int quantidade) {
-        this.hp = Math.min(this.hpMax, this.hp + quantidade);
+    public void curar(int cura) {
+        this.vida = Math.min(this.maxVida, this.vida + cura);
     }
 
-    public void aplicarStatus(EfeitoStatus efeito) {
-        this.statusAtual = efeito;
+    public void aplicarEfeito(EfeitoStatus efeitoStatus) {
+        this.efeitoStatus = efeitoStatus;
     }
 
 }

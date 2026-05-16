@@ -11,12 +11,11 @@ public final class CalculadoraElemental {
 
     public int calcularDano(Criatura atacante, Criatura defensor) {
 
-        final var multiplicador = calcularMultiplicador(atacante.getTipo(), defensor.getTipo());
+        final var multiplicador = calcularMultiplicador(atacante.getElemental(), defensor.getElemental());
 
-        final var danoBase = atacante.getAtk() - defensor.getDef();
-        final var danoFinal = (int) (Math.max(1, danoBase) * multiplicador);
+        final var danoBase = atacante.getAtaque() - defensor.getDefesa();
 
-        return danoFinal;
+        return (int) (Math.max(1, danoBase) * multiplicador);
     }
 
 }

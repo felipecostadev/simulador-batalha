@@ -6,14 +6,14 @@ import org.ucsal.model.EfeitoStatus;
 public final class GerenciadorEfeitos {
 
     public void aplicarEfeito(Criatura criatura, EfeitoStatus efeito) {
-        criatura.aplicarStatus(efeito);
+        criatura.aplicarEfeito(efeito);
 
-        System.out.println(criatura.getNome() + " agora está com status: " + efeito.getNome());
+        IO.println(criatura.getNome() + " agora está com status: " + efeito.getNome());
     }
 
     public void processarTurno(Criatura criatura) {
 
-        final var statusAtual = criatura.getStatusAtual();
+        final var statusAtual = criatura.getEfeitoStatus();
 
         if (statusAtual == null)
             return;
@@ -22,7 +22,7 @@ public final class GerenciadorEfeitos {
     }
 
     public void removerEfeito(Criatura criatura) {
-        criatura.aplicarStatus(null);
+        criatura.aplicarEfeito(null);
     }
 
 }

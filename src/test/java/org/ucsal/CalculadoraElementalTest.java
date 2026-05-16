@@ -62,10 +62,10 @@ public class CalculadoraElementalTest {
 
     @Test
     void deveCalcularDanoComVantagemElementalViaMock() {
-        when(atacanteMock.getTipo()).thenReturn(TipoElemental.FOGO);
-        when(defensorMock.getTipo()).thenReturn(TipoElemental.TERRA);
-        when(atacanteMock.getAtk()).thenReturn(30);
-        when(defensorMock.getDef()).thenReturn(10);
+        when(atacanteMock.getElemental()).thenReturn(TipoElemental.FOGO);
+        when(defensorMock.getElemental()).thenReturn(TipoElemental.TERRA);
+        when(atacanteMock.getAtaque()).thenReturn(30);
+        when(defensorMock.getDefesa()).thenReturn(10);
 
         final var dano = calculadora.calcularDano(atacanteMock, defensorMock);
 
@@ -74,10 +74,10 @@ public class CalculadoraElementalTest {
 
     @Test
     void deveCalcularDanoComDesvantagemElemental() {
-        when(atacanteMock.getTipo()).thenReturn(TipoElemental.FOGO);
-        when(defensorMock.getTipo()).thenReturn(TipoElemental.AGUA);
-        when(atacanteMock.getAtk()).thenReturn(30);
-        when(defensorMock.getDef()).thenReturn(10);
+        when(atacanteMock.getElemental()).thenReturn(TipoElemental.FOGO);
+        when(defensorMock.getElemental()).thenReturn(TipoElemental.AGUA);
+        when(atacanteMock.getAtaque()).thenReturn(30);
+        when(defensorMock.getDefesa()).thenReturn(10);
 
         final var dano = calculadora.calcularDano(atacanteMock, defensorMock);
 
@@ -86,10 +86,10 @@ public class CalculadoraElementalTest {
 
     @Test
     void danoMinimoDeveSerUm() {
-        when(atacanteMock.getTipo()).thenReturn(TipoElemental.FOGO);
-        when(defensorMock.getTipo()).thenReturn(TipoElemental.LUZ);
-        when(atacanteMock.getAtk()).thenReturn(5);
-        when(defensorMock.getDef()).thenReturn(100);
+        when(atacanteMock.getElemental()).thenReturn(TipoElemental.FOGO);
+        when(defensorMock.getElemental()).thenReturn(TipoElemental.LUZ);
+        when(atacanteMock.getAtaque()).thenReturn(5);
+        when(defensorMock.getDefesa()).thenReturn(100);
 
         final var dano = calculadora.calcularDano(atacanteMock, defensorMock);
 
@@ -98,10 +98,10 @@ public class CalculadoraElementalTest {
 
     @Test
     void danoNaoDeveSerNegativo() {
-        when(atacanteMock.getTipo()).thenReturn(TipoElemental.AGUA);
-        when(defensorMock.getTipo()).thenReturn(TipoElemental.AR);
-        when(atacanteMock.getAtk()).thenReturn(1);
-        when(defensorMock.getDef()).thenReturn(999);
+        when(atacanteMock.getElemental()).thenReturn(TipoElemental.AGUA);
+        when(defensorMock.getElemental()).thenReturn(TipoElemental.AR);
+        when(atacanteMock.getAtaque()).thenReturn(1);
+        when(defensorMock.getDefesa()).thenReturn(999);
 
         final var dano = calculadora.calcularDano(atacanteMock, defensorMock);
 
